@@ -40,7 +40,6 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - 首页: index.md
   - 英语文体学: ZJUcourse/stylistics.md
   - 地图学:
     - 总复习: ZJUcourse/Cartograhpy/note.md
@@ -83,12 +82,13 @@ nav:
     - 理论部分复习: ZJUcourse/WebGIS/review.md
     - 前端代码复习: ZJUcourse/WebGIS/front_code.md
   - 地理空间数据库:
-    - 概论: ZJUcourse/SDBMS/lecture1.md
-    - 关系模型与关系代数: ZJUcourse/SDBMS/lecture2.md
-    - 关系数据库标准语言: ZJUcourse/SDBMS/lecture3.md
-    - 几何对象模型与查询: ZJUcourse/SDBMS/lecture4.md
-    - 空间扩展 E/R 图: ZJUcourse/SDBMS/lecture5.md
-    - 关系数据库设计理论: ZJUcourse/SDBMS/lecture6.md
+    - 概论: ZJUcourse/SDB/lecture1.md
+    - 关系模型与关系代数: ZJUcourse/SDB/lecture2.md
+    - 关系数据库标准语言: ZJUcourse/SDB/lecture3.md
+    - 几何对象模型与查询: ZJUcourse/SDB/lecture4.md
+    - 空间扩展 E/R 图: ZJUcourse/SDB/lecture5.md
+    - 关系数据库设计理论: ZJUcourse/SDB/lecture6.md
+    - 空间存储与索引: ZJUcourse/SDB/lecture7.md
 
     
 
