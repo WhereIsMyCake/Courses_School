@@ -1,0 +1,4576 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学校的课程笔记和学习资料maybe">
+      
+      
+        <meta name="author" content="MJ">
+      
+      
+        <link rel="canonical" href="https://whereismycake.github.io/Courses_School/ZJUcourse/SDB/lecture7/">
+      
+      
+        <link rel="prev" href="../lecture6/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>空间存储与索引 - Learning at School</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css?v=04aa2e9ab36f">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Learning at School" class="md-header__button md-logo" aria-label="Learning at School" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning at School
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              空间存储与索引
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../stylistics/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  英语文体学
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Cartograhpy/note/" class="md-tabs__link">
+          
+  
+  
+  地图学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Climatology/review/" class="md-tabs__link">
+          
+  
+  
+  现代气候学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../FDS/fds_lecture1/" class="md-tabs__link">
+          
+  
+  
+  数据结构基础
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../StatisticalLearning/knn/" class="md-tabs__link">
+          
+  
+  
+  统计学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../MachineLearning/review/" class="md-tabs__link">
+          
+  
+  
+  机器学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Python/python/" class="md-tabs__link">
+          
+  
+  
+  Python程序设计
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../RS/chapter1/" class="md-tabs__link">
+          
+  
+  
+  遥感概论
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../WebGIS/review/" class="md-tabs__link">
+          
+  
+  
+  GIS应用开发
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../lecture1/" class="md-tabs__link">
+          
+  
+  
+  地理空间数据库
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Learning at School" class="md-nav__button md-logo" aria-label="Learning at School" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning at School
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stylistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    英语文体学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    地图学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    地图学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cartograhpy/note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cartograhpy/exams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历年卷
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代气候学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代气候学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Climatology/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Climatology/test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历年题
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据结构基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据结构基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/fds_lecture1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/fds_lecture2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    列表、栈、队列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/fds_lecture3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/fds_lecture4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    堆
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/fds_lecture5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并查集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/segment_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线段树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/graph_algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FDS/hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    统计学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../StatisticalLearning/knn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KNN 与偏差-方差权衡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../StatisticalLearning/linearreg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性回归模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../StatisticalLearning/causal_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    因果推断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机器学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    机器学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MachineLearning/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python程序设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python程序设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Python/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    理论部分复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感概论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    遥感概论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绪论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感物理基础A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感物理基础B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感物理基础C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感物理基础D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感成像系统A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感成像系统B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感图像处理A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感图像处理B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感影像目视解译与制图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遥感影像计算机解译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RS/exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历年卷
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GIS应用开发
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GIS应用开发
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../WebGIS/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    理论部分复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../WebGIS/front_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前端代码复习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    地理空间数据库
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    地理空间数据库
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关系模型与关系代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关系数据库标准语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    几何对象模型与查询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    空间扩展 E/R 图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lecture6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关系数据库设计理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    空间存储与索引
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    空间存储与索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据物理存储
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据物理存储">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        计算机的三级存储结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="计算机的三级存储结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二级存储
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三级存储
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据文件组织
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据文件组织">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件与文件结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常见文件操作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见文件操作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见文件结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见文件结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#heap-unordered-unstructured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heap / Unordered / Unstructured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hashed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hashed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustered （对于空间数据）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数值索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数值索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        索引文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        聚集索引与非聚集索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        索引的数据结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="索引的数据结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B+ Trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hash Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL 相关写法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SQL 相关写法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        删除索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据库中的索引与查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何选择属性建立索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#空间填充曲线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间填充曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="空间填充曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是空间填充曲线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Z 曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Z 曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        递归构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        位交错
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性四叉树
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hilbert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hilbert 曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hilbert 曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        映射方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        利用空间填充曲线后的存储与查询
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="利用空间填充曲线后的存储与查询">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何进行范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何优化范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        k 最近邻查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        利用空间填充曲线处理区域对象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="利用空间填充曲线处理区域对象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树式分解后的编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何用 B+ 树存储和查询区域编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结合归并排序加速空间连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="空间索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是空间索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="网格文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件的改进
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件的完整结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R 树
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="R 树">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基本思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基本性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        插入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        删除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        点查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最近邻查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostGIS 中的索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostGIS 中的索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        支持的索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些空间函数能利用空间索引加速
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据物理存储
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据物理存储">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        计算机的三级存储结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="计算机的三级存储结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二级存储
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三级存储
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据文件组织
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据文件组织">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件与文件结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常见文件操作" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见文件操作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见文件结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见文件结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#heap-unordered-unstructured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heap / Unordered / Unstructured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hashed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hashed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustered （对于空间数据）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数值索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数值索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        索引文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        聚集索引与非聚集索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        索引的数据结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="索引的数据结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B+ Trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hash Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL 相关写法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SQL 相关写法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        删除索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据库中的索引与查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何选择属性建立索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#空间填充曲线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间填充曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="空间填充曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是空间填充曲线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Z 曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Z 曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        递归构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        位交错
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性四叉树
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hilbert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hilbert 曲线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hilbert 曲线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        映射方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        利用空间填充曲线后的存储与查询
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="利用空间填充曲线后的存储与查询">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何进行范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何优化范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        k 最近邻查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        利用空间填充曲线处理区域对象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="利用空间填充曲线处理区域对象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树式分解后的编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何用 B+ 树存储和查询区域编码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结合归并排序加速空间连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="空间索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是空间索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="网格文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件的改进
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网格文件的完整结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R 树
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="R 树">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基本思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基本性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        插入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        删除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        点查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        范围查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最近邻查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空间连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四叉树索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostGIS 中的索引
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostGIS 中的索引">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        支持的索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        创建索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些空间函数能利用空间索引加速
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">空间存储与索引<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">数据物理存储<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">计算机的三级存储结构<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h4 id="_4">内存<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>速度快，断电之后数据会丢失。例如 RAM 。</p>
+<h4 id="_5">二级存储<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>速度慢，断电之后数据仍保存。例如 HDD 、SSD 。</p>
+<p><img alt="disk" src="../disk.jpg" width="40%" /></p>
+<p>如图是磁盘（其实指机械硬盘）的结构，具体来说：</p>
+<ul>
+<li>
+<p>有一个或多个圆形盘片，通过磁性状态记录数据；</p>
+</li>
+<li>
+<p>盘片安装在主轴上，由它带动高速旋转；</p>
+</li>
+<li>
+<p>盘片表面有一圈圈同心圆形的磁道，每条磁道划分为多个扇区；</p>
+</li>
+<li>
+<p>每个盘片有一个磁头，负责读入和写入盘片上的数据。</p>
+</li>
+</ul>
+<p>实际读入或写入数据，要访问扇区。访问扇区时，首先磁头移动到目标磁道；然后等待盘片旋转，直到目标扇区移动到磁头下方；最后磁头读入或写入目标扇区的数据。</p>
+<p>根本这种结构和工作原理，不难看出磁盘在顺序读取时比较快，随机读取时速度慢。</p>
+<p>因此，为了提高磁盘的使用效率，可以：</p>
+<ul>
+<li>
+<p>把最常访问的数据放在中间磁道；</p>
+</li>
+<li>
+<p>大型数据集尽量连续存放；</p>
+</li>
+<li>
+<p>权衡扇区大小，大扇区利于大量数据传输，但是对于少量数据可能浪费空间。</p>
+</li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">缓冲区管理</p>
+<p>由于磁盘访问速度较慢，可以把反复访问的数据保存到内存缓冲区中。</p>
+</div>
+<h4 id="_6">三级存储<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p>速度很慢，容量大，能保存数据。例如磁带。</p>
+<div class="admonition hint">
+<p class="admonition-title">数据库如何利用存储</p>
+<p>数据库一般将数据长期保存在二级存储设备中，使用内存来提高性能，使用三级存储设备进行备份、归档。</p>
+</div>
+<h2 id="_7">数据文件组织<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="_8">文件与文件结构<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>文件是数据的集合，既可以包含结构一致的记录，也可以包含不同结构的记录。</p>
+<p>在实际存储进磁盘时，为了实现高效的<a href="#常见文件操作">文件操作</a>，我们需要考虑文件结构，即如何组织文件中各条记录。例如按某属性有序存储、无序存储等。</p>
+<p>下面给出三个指标来衡量文件结构的效率：</p>
+<ul>
+<li>
+<p>I/O Cost 输入输出开销，指从二级存储中读取的磁盘扇区数量；</p>
+</li>
+<li>
+<p>CPU Cost 执行操作所需要的 CPU 指令数量；</p>
+</li>
+<li>
+<p>Total Coat 上面两个开销共同构成。</p>
+</li>
+</ul>
+<h3 id="常见文件操作">常见文件操作<a class="headerlink" href="#常见文件操作" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Find ：输入一个查找键值，返回具有相应键值的记录。</p>
+</li>
+<li>
+<p>FindNext ：如果记录已经有序，可以返回当前记录的下一条记录。</p>
+</li>
+<li>
+<p>Insert ：将新记录插入文件，同时保持文件的原有组织结构方式。</p>
+</li>
+<li>
+<p>Nearest Neighbor ：在空间数据集中寻找距离指定对象最近的对象。</p>
+</li>
+</ul>
+<p>要注意，这些文件操作都是从物理存储的视角来看的，所以效率与文件结构直接相关。</p>
+<h3 id="_9">常见文件结构<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h4 id="heap-unordered-unstructured">Heap / Unordered / Unstructured<a class="headerlink" href="#heap-unordered-unstructured" title="Permanent link">&para;</a></h4>
+<p>无序文件结构，记录的存储没有特定的顺序，就按插入顺序排列就可以。需要 Find 、FindNext 、Nearest Neighbor 操作时，需要扫描整个文件，很慢。</p>
+<p>无序结构插入很方便，一般用于组织日志文件。</p>
+<h4 id="ordered">Ordered<a class="headerlink" href="#ordered" title="Permanent link">&para;</a></h4>
+<p>有序文件结构，将记录根据某些属性（key）来排序后存储。Find 、Insert 、Delete 操作可能可以使用二分查找，非常高效。Nearest Neighbor 操作可以转换为某个范围的查询，也很高效。</p>
+<h4 id="hashed">Hashed<a class="headerlink" href="#hashed" title="Permanent link">&para;</a></h4>
+<p>哈希文件结构由三个部分组成：</p>
+<ul>
+<li>
+<p>Bucket 存放一组记录；</p>
+</li>
+<li>
+<p>Hash Function 将查找键映射到某个桶；</p>
+</li>
+<li>
+<p>Hash Directory 根据桶编号找到对应的磁盘扇区。</p>
+<blockquote>
+<p>⚠️桶编号和磁盘位置不一定一致！因此需要哈希目录。</p>
+</blockquote>
+</li>
+</ul>
+<p>Find 、Insert 、Delete 很快，而 FindNext 、Nearest Neighbor 很慢。</p>
+<h4 id="clustered">Clustered （对于空间数据）<a class="headerlink" href="#clustered" title="Permanent link">&para;</a></h4>
+<p>聚集文件结构用于组织空间数据，指将空间上相近的对象尽量组织在一起，使得物理存储位置接近。</p>
+<p>常见的具体实现方式如<a href="#空间填充曲线">空间填充曲线</a>。</p>
+<h2 id="_10">数值索引<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<h3 id="_11">索引文件<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>我们已经知道了数据记录存储在数据文件中，而数据文件可能是无序存储在磁盘中的，那么还可以建立一个索引文件，用于快速定位数据文件中的某条记录的物理位置。</p>
+<p>索引包含（key, value），key 是数据文件中某条记录的某个属性值，value 指向这条记录的物理存储位置。</p>
+<p>不难理解，一张表可以建立多个索引，即使用不同的属性作为查找键，我们应该考虑如何建立索引是比较高效的。</p>
+<h3 id="_12">聚集索引与非聚集索引<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>通过建立索引可以快速定位数据的位置，但是定位之后，实际读取数据不一定高效。</p>
+<p>对于聚集索引而言，索引中相邻的记录在数据文件中位置也相近，使得读取能够连续，效率较高。有两种实现方式：</p>
+<ul>
+<li>
+<p>索引文件和数据文件分开存储，但数据文件按照索引键进行排序组织，这样实现聚集索引。</p>
+</li>
+<li>
+<p>直接把数据存储在索引项中，找到索引就是找到数据本身，实际上就是把整张表重新组织了一遍。</p>
+</li>
+</ul>
+<p>但是对于非聚集索引，索引中相邻的记录在数据文件中可能相距很远，那么实际读取就会比较慢。尤其是查询范围大的时候，可能增加很多随机 I/O ，开销迅速增长。</p>
+<p>一张表最多有一种能够建立聚集索引的组织方式，而可以建立多个非聚集索引。</p>
+<h3 id="_13">索引的数据结构<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>我们采用一些数据结构来更高效地组织索引，当然这不是指物理存储结构。下面具体介绍两种。</p>
+<h4 id="b-trees">B+ Trees<a class="headerlink" href="#b-trees" title="Permanent link">&para;</a></h4>
+<p>B+ 树是一种搜索树，注意 B 不是指二叉，它的一个节点可以有很多子节点。让一个节点对应一个物理存储页（存储的数据块单位）；动态调节所有叶子节点位于相同深度，并连成链表。如图。</p>
+<p><img alt="b+tree" src="../B%2Btree.png" width="70%" /></p>
+<p>在 B+ 树中有两种节点：</p>
+<ul>
+<li>
+<p>内部节点，含有 <span class="arithmatex">\(n\)</span> 个 key（<span class="arithmatex">\(d \le n \le 2d\)</span>，其中 <span class="arithmatex">\(d\)</span> 是人为规定的参数），用在查询时比较和定位；</p>
+</li>
+<li>
+<p>叶子节点，key 包含实际数据记录的位置。</p>
+</li>
+</ul>
+<p>因此，B+ 树查找数据时，从根节点出发，逐层比较 key ，找到合法的叶子节点，如果是范围查找则在找到第一个叶子节点后沿着链表继续。</p>
+<p>而如果是插入数据，首先从根节点开始找到应该放入的叶子节点，插入；然后检查叶子节点中 key 数量是否超过容量，超过就进行分裂；把新分出的 key 放入父节点；如果父节点也溢出，继续分裂，直到不溢出；当然如果分裂到根节点，那么可以创建新的根节点，树的高度加一。注意要保持 B+ 树的平衡。</p>
+<h4 id="hash-table">Hash Table<a class="headerlink" href="#hash-table" title="Permanent link">&para;</a></h4>
+<p>通过哈希函数，将查找 key 转换为存储地址。注意一个哈希桶对应一个数据页，能够存储多条数据记录。好的哈希函数应该尽可能使得不同键值均匀分布到各个桶中。</p>
+<div class="admonition note">
+<p class="admonition-title">B+ Tree VS Hash</p>
+<p>B+ 树在精确查询时有 <span class="arithmatex">\(O(\log{N})\)</span> 的时间复杂度，在范围查询时较高效；而哈希在精确查询时平均复杂度 <span class="arithmatex">\(O(1)\)</span> ，但不擅长范围查询、邻近查询和顺序扫描，并且存在 collision 。</p>
+</div>
+<h3 id="sql">SQL 相关写法<a class="headerlink" href="#sql" title="Permanent link">&para;</a></h3>
+<h4 id="_14">创建索引<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
+<p>索引可以建立在一张表的一列或多列上，用 <code>ASC</code> 和 <code>DESC</code> 指定索引值的排列次序，默认是升序 ASC ：</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="p">[</span><span class="k">UNIQUE</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="n">CLUSTERED</span><span class="p">]</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="err">索引名</span><span class="w"> </span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="err">表名</span><span class="p">(</span><span class="err">列名</span><span class="p">[</span><span class="err">次序</span><span class="p">][,</span><span class="err">列名</span><span class="p">[</span><span class="err">次序</span><span class="p">]...]);</span>
+</code></pre></div>
+<p>其中，<code>UNIQUE</code> 表明此索引的每一个索引值只对应唯一的数据记录，<code>CLUSTERED</code> 表明建立聚集索引。</p>
+<h4 id="_15">删除索引<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p>删除索引，系统会从数据字典中删去有关这个索引的描述：</p>
+<div class="highlight"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="err">索引名</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="_16">数据库中的索引与查询<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>我们以 postgres 为例，说明写好 SQL 后数据库是如何执行查询的。</p>
+<ol>
+<li>
+<p>首先，如果要建立索引，postgres 默认采用 B-tree 索引。</p>
+</li>
+<li>
+<p>可以通过 <code>EXPLAIN</code> 来查看具体查询计划，例如</p>
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">R</span><span class="p">;</span>
+</code></pre></div>
+<p>会返回规划器选择的执行计划和估算成本（不实际执行）。</p>
+</li>
+<li>
+<p>在一些 SQL 中，涉及两张表的连接，接下来介绍三种数据库会采用的方法。实际由数据库的查询优化器来选择执行计划。</p>
+<blockquote>
+<p>🌰
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span>
+<span class="w">   </span><span class="k">WHERE</span><span class="w"> </span><span class="n">S</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Cno</span><span class="o">&gt;</span><span class="mi">300</span><span class="p">;</span>
+</code></pre></div></p>
+</blockquote>
+<ul>
+<li>
+<p>Nested-Loop Join 可以理解为两层 for 循环，对于每一条符合条件的 SC 记录（外表），都扫描 S 表（内表，一般是带索引的大表）一遍。</p>
+<ul>
+<li>
+<p>如果表很大，那么很费时，比较适合被连接的数据子集较小的情况。</p>
+</li>
+<li>
+<p>如果内表的连接属性建立了索引，就可以利用索引快速查找，不一定每次完整扫描。</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Merge Join 先把两张表按照连接属性排序（顺便根据条件筛选），然后利用有序性连接。</p>
+<ul>
+<li>开销主要用于排序，时间复杂度接近 <span class="arithmatex">\(O(N \log{N})\)</span> ，但如果已经按照连接属性排序了，那么比较方便。</li>
+</ul>
+</li>
+<li>
+<p>Hash Join 先把其中一张表（一般选小表）建立成临时哈希表，再遍历另一张表，根据连接属性查找哈希表中是否有匹配记录。</p>
+<ul>
+<li>
+<p>在哈希分布良好的情况下，平均时间复杂度可以接近 <span class="arithmatex">\(O(N)\)</span> 。</p>
+</li>
+<li>
+<p>适合较大数据集的等值连接。</p>
+</li>
+<li>
+<p>需要占用大量内存，第一次的返回结果较慢。</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="_17">如何选择属性建立索引<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>我们要根据一张表及它的具体工作负载，来决定创建哪些索引。优先选择能够改善重要查询、最好还能同时改善多个查询的索引。</p>
+<p>当然，是否使用索引，由查询优化器自主决定。</p>
+<h2 id="空间填充曲线">空间填充曲线<a class="headerlink" href="#空间填充曲线" title="Permanent link">&para;</a></h2>
+<p>上文中存储数据的方法主要适合非空间数据，我们可以重用关系数据库物理模型，提出空间填充曲线来处理空间数据的存储。主要思想是把高维的无序数据通过空间填充曲线转化为一维的有序数据。</p>
+<h3 id="_18">什么是空间填充曲线<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>空间填充曲线是一条自身没有任何交叉的连续曲线，通过访问所有单元格来填充包含均匀网格的四边形，具体例如 Z 曲线，Hilbert 曲线。</p>
+<h3 id="z">Z 曲线<a class="headerlink" href="#z" title="Permanent link">&para;</a></h3>
+<p>Z 曲线把二维坐标映射到一维，如图。</p>
+<table>
+<thead>
+<tr>
+<th>Z 形（y-first）</th>
+<th>N 形（x-first）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Z 曲线" src="../z-curve.svg" /></td>
+<td><img alt="N 曲线" src="../n-curve.svg" /></td>
+</tr>
+</tbody>
+</table>
+<p>这两种是类似的，我们接下来将以 x-first 这种为例，说明从 <span class="arithmatex">\((x, y)\)</span> 到 <span class="arithmatex">\(z\)</span> 的映射方法。</p>
+<h4 id="_19">递归构造<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h4>
+<p>顾名思义，每次将空间划分为 <span class="arithmatex">\(2 \times 2\)</span> 的网格，根据 N 曲线的顺序开始编号，那么每个位置用一个值表示就可以了；如果需要更精细的划分，就把每个格子再 <span class="arithmatex">\(2 \times 2\)</span> 划分，如图。</p>
+<p><img alt="n-recursive" src="../n-curve1.png" width="80%" /></p>
+<p>其实就是按照 N 形曲线的顺序访问。</p>
+<h4 id="_20">位交错<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
+<p>将 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 坐标的二进制位交替排列，生成一个新的二进制整数。其中，坐标轴分别以二进制表示，对于 <span class="arithmatex">\(2^k\)</span> 大小的网格，需要 <span class="arithmatex">\(n\)</span> 位二进制。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="n-bitshuffling" src="../n-curve2.png" width="40%" /></p>
+<p>由于是采用 x-first 计算，P 点映射为 <span class="arithmatex">\(Z(100111)_2 = 39\)</span> 。</p>
+</div>
+<p>不难看出，当网格固定之后，也可以通过最终的 Z 值来反推 X 和 Y 坐标。</p>
+<h4 id="_21">线性四叉树<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
+<p>根据四叉树的思想，不断将二维区域划分为四个象限，每次划分后根据目标点所在的象限继续向下搜索。</p>
+<p>一种编码方式是，每次得到四个象限后，按照：向东 E 、向北 N ，记为 1 ；向西 W 、向南 S ，记为 0 。根据目标点所在象限，获得两位二进制编码。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="n-linearquadtree" src="../n-curve3.png" /></p>
+<p>蓝色格子先是 WN ，再是 WN ，那么二进制表示为 0101 ，最终 <span class="arithmatex">\(Z = 5\)</span> 。</p>
+</div>
+<h3 id="hilbert">Hilbert 曲线<a class="headerlink" href="#hilbert" title="Permanent link">&para;</a></h3>
+<p>尽管 Z 曲线相比于普通的 S 形曲线会更接近空间上相近等同于空间编号上相近，但在一些地方还是表现不够好。而 Hilbert 曲线通过更复杂的映射（旋转、翻转），使得连续编号的网格在空间上更容易保持相邻。如图描述了它的递归过程，每次都需要调整子区域的方向。</p>
+<p><img alt="hilbert-curve" src="../hilbert-curve.png" width="60%" /></p>
+<h4 id="_22">映射方法<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p>写出目标点的二进制坐标，其中坐标轴分别以二进制表示，对于 <span class="arithmatex">\(2^k\)</span> 大小的网格，需要 <span class="arithmatex">\(n\)</span> 位二进制。</p>
+</li>
+<li>
+<p>按照 x-first 规则，交错排列 X 和 Y 坐标，得到一个二进制数。</p>
+</li>
+<li>
+<p>将得到的二进制数每两位分一组，每一组转换为一个数字，规则是：<span class="arithmatex">\(00 \to 0\)</span> 、<span class="arithmatex">\(01 \to 1\)</span> 、<span class="arithmatex">\(11 \to 2\)</span> 、<span class="arithmatex">\(10 \to 3\)</span>。</p>
+</li>
+<li>
+<p>从左往右扫描转换得到的数字串，规则有：如果当前数字是 0 ，则将它后面所有 1 换成 3 、3 换成 1 ；如果当前数字是 3 ，则将它后面所有 0 换成 2 、2 换成 0 ；如果当前数字是 1 或 2 ，继续扫描。</p>
+</li>
+<li>
+<p>把扫描完的数字串，每个数字（十进制）换算成两位二进制，按原顺序排列。</p>
+</li>
+<li>
+<p>把得到的二进制换算成十进制，就是映射得到的值。</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Z 曲线与 Hilbert 曲线的比较</p>
+<p>两种曲线都使得填充曲线值临界的目标，空间位置通常也相对临近。但是当然，任何一种空间排列都不能完全保证二维数据空间关系的维护。</p>
+<p>相比之下，Z 曲线映射过程简单而数据聚集特性较差，Hilbert 曲线映射过程复杂而数据聚集特性更优。</p>
+</div>
+<h3 id="_23">利用空间填充曲线后的存储与查询<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<p>通过 Z 曲线或 Hilbert 曲线，我们能够把二维坐标映射到一维，获得一个 Z 值，那么如何把这些数据存储到磁盘上？</p>
+<p>可以按 Z 值有序存储，通过二分查找来查询数据。但是这个方法在插入、删除时并不高效，因此提出使用 B+ 树建立索引。</p>
+<p>以 Z 值为索引建立 B+ 树，可以同时比较高效地实现查询、插入、删除等操作。</p>
+<h4 id="_24">如何进行范围查询<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h4>
+<p>在构造了空间填充曲线、并采用 B+ 树组织存储之后，我们进行范围查询。要查询某个二维区域，需要考虑到它被映射到一维空间曲线之后，不一定仍然连续或相邻，可能会对应多个区间。</p>
+<div class="admonition example">
+<p class="admonition-title">Z 曲线进行范围查询</p>
+<p><img alt="query" src="../eg-z-query.png" width="80%" /></p>
+<p>如图将 Z 值直接标出，要查询二维上连续的红色区域，对应 Z 值为 <span class="arithmatex">\({9, 11, 12, 13, 14, 15}\)</span> ，并不能直接在 B+ 树中查找 <span class="arithmatex">\(9 \le z \le 15\)</span> 这一段，而应该查询 <span class="arithmatex">\([9, 9]\)</span> 和 <span class="arithmatex">\([11, 15]\)</span> 这两段。</p>
+</div>
+<h4 id="_25">如何优化范围查询<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h4>
+<p>我们已经知道，在二维连续区域映射到一维时有可能会变成多段区间，而如果要查询多个区间是很麻烦的，下面介绍两种优化方法。</p>
+<ol>
+<li>
+<p>filter - refine</p>
+<p>考虑扩大查询区域，减少索引查询开销，提高磁盘访问效率。接上文的例子，可以查询 <span class="arithmatex">\([9, 15]\)</span> 这一个连续区间，称为 filter 。</p>
+<p>但是，显然这样会引入 <span class="arithmatex">\(10\)</span> 这个不属于查询范围的数据，称为 false positives ，因此还需要检查得到的连续区间，即 refine 。一般是逐条检查索引查询中得到的记录，排除不符合查询范围的记录。</p>
+<p>当然，扩大范围的程度需要权衡，大范围可能减少索引查找开销，但也可能引入更多不符合查询范围的记录，增加 refine 开销。</p>
+</li>
+<li>
+<p>四叉树式递归分解</p>
+<p>采用类似四叉树的递归分解方法，不断把二维面分成四个象限，对没有完全包含在查询区域内、但与查询区域相交的象限继续分解，对完全包含在查询区域内的象限直接生成对应的一维区间。</p>
+<p>接上文例子，第一次划分，右上象限直接得到区间 <span class="arithmatex">\([12, 15]\)</span> ；继续划分右下象限，新的左上象限得到 <span class="arithmatex">\(9\)</span> ，新的右上象限得到 <span class="arithmatex">\(11\)</span>；最终得到一维区间 <span class="arithmatex">\({9, 11}\)</span> 和 <span class="arithmatex">\([12, 15]\)</span> 。</p>
+<p>不难理解，这个方法并没有优化查询区间的数量，而是加快了计算查询范围所对应的一维区间的过程。</p>
+</li>
+</ol>
+<h4 id="k">k 最近邻查询<a class="headerlink" href="#k" title="Permanent link">&para;</a></h4>
+<p>k 最近邻查询要求根据某个标准，查询距离给定坐标最近的 k 个邻居。但是如果使用相近的 Z 值进行判断，显然不对，一维相邻不一定真实的二维相邻。</p>
+<p>一种查询思路是借助 B+ 树缩小查询范围：</p>
+<ol>
+<li>
+<p>找到 B+ 树中最邻近的对象 Q 作为初始候选，并计算 Q 到给定点的真实二维距离 <span class="arithmatex">\(r\)</span> ；</p>
+</li>
+<li>
+<p>以 Q 为圆心、<span class="arithmatex">\(r\)</span> 为半径，建立一个查询范围，计算在这个范围内的对象到给定点的距离，得到真实的最近邻。</p>
+</li>
+</ol>
+<p>以上是对于 k=1 的情况，当 k 变大，可以先从 B+ 树中找出 k 个初始候选点，以其中最大的候选距离为半径即可。</p>
+<h3 id="_26">利用空间填充曲线处理区域对象<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<p>上文中，我们基本以二维的点或点集为目标，但是实际上需要表示的二维空间对象如湖泊、行政区等，都是具有一定面积、一定区域的，应该考虑到如何借助空间填充曲线来表达、存储、操作它们。</p>
+<h4 id="_27">四叉树式分解后的编码<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h4>
+<p><img alt="prefix" src="../region-prefix.png" width="80%" /></p>
+<p>如图，标出每个格子的 Z 值，并且有三个对象。分别写出三个对象的二进制 Z 值：</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(z_A = 0101\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(z_B = \{1100, 1101, 1110, 1111\}\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(z_C = \{0010, 1000\}\)</span></p>
+</li>
+</ul>
+<p>可以发现，B 的二进制前两位都是 <span class="arithmatex">\(11\)</span> ，即可以表示为 <span class="arithmatex">\(z_B = 11**\)</span> 。</p>
+<p>这个例子想要说明的是，将二维网格划分为四个象限后，每一个象限都可以用固定的二进制前缀表示，前缀位数越多则代表的区域越精细。</p>
+<div class="admonition example">
+<p class="admonition-title">表示 <span class="arithmatex">\(4 \times 4\)</span> 网格的四个子象限</p>
+<ul>
+<li>
+<p>左下象限：00** </p>
+</li>
+<li>
+<p>左上象限：01**</p>
+</li>
+<li>
+<p>右下象限：10**</p>
+</li>
+<li>
+<p>右上象限：11**</p>
+</li>
+</ul>
+</div>
+<p>采用这种二进制编码方式来记录空间对象的位置，比直接记录十进制 Z 值更加高效，因为它可能减少表示一个区域所需的编码项数量，另外还能够根据前缀判断四叉树网格区域之间的包含关系。</p>
+<h4 id="b">如何用 B+ 树存储和查询区域编码<a class="headerlink" href="#b" title="Permanent link">&para;</a></h4>
+<p>由于 B+ 树要求索引有序，我们规定优先级 * 高于 0 高于 1 ，这样就可以排序了。</p>
+<p>就上文提到的 A 、B 、C 三个对象来说，按 Z 编码排序为 0010 、0101 、1000 、11** ，由于 C 横跨两个子象限所以保存为两条记录。</p>
+<p>这样，就可以使用 B+ 树的查询方法来查询区域了。但是有时还需要判断两个编码对应的空间区域是否存在相交关系。例如要查询 1100 ，而记录里只有 11<strong> ，不难发现 11</strong> 包含了 1100 ，所以需要查询 11** 。</p>
+<div class="admonition hint">
+<p class="admonition-title">前缀性质</p>
+<p>如果一个区域编码的确定部分是另一个编码的前缀，那么前者对应的区域包含后者。</p>
+<p>并且在标准的四叉树网格区域的编码方式下，任意两个区域只有包含、不相交两种情况。</p>
+</div>
+<h4 id="_28">结合归并排序加速空间连接<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h4>
+<p>我们已经知道这种区域编码比较适合排序和判断空间关系，那么，可以利用两个已经排序的 Z 编码序列，通过类似归并的方式，寻找具有前缀包含关系的区域编码。</p>
+<p>例如一个常见的空间连接：</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">country</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">lake</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">ST_Intersects</span><span class="p">(</span><span class="n">country</span><span class="p">.</span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="n">geom</span><span class="p">);</span>
+</code></pre></div>
+<p>直接检查每一个县（有 <span class="arithmatex">\(N\)</span> 个）和每一个湖（有 <span class="arithmatex">\(M\)</span> 个）是否相交，时间复杂度为 <span class="arithmatex">\(O(MN)\)</span> ，在数据量大的时候开销很大。但是，通过 Z 编码，我们可以更快地判断空间关系，直接排除不相交的县和湖泊，缩小检查范围，再进行精确比较。</p>
+<p>最后，由于一个县或一个湖泊可能有多条编码记录，可以候选进多条同样的 （县，湖泊），要进行去重。</p>
+<h2 id="_29">空间索引<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h2>
+<h3 id="_30">什么是空间索引<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<p>空间索引是依据空间实体的位置和形状或空间实体之间的某种空间关系，按一定顺序排列的一种数据结构，其中包含空间实体的概要信息，如对象的标识、最小边界矩形及指向空间实体数据的指针。</p>
+<p>例如网格索引、四叉树索引、空间填充曲线索引、R 树索引。</p>
+<h3 id="_31">网格文件<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+<p>网格的基本思想是，使用网格将二维空间划分为多个单元，通过网格来定位空间对象。</p>
+<p>在最简单的组织方式下，每个网格使用一个磁盘的扇区存储数据，这样根据二维坐标就能快速确定网格、访问相关磁盘位置。</p>
+<p>网格结构有利于查找、插入和最近邻查询，但是，存在磁盘存储空间浪费和空间数据分布不均匀的问题。</p>
+<h4 id="_32">网格文件的改进<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h4>
+<p>针对上文简单均匀网格的问题，我们提出两种改进方案。</p>
+<ol>
+<li>
+<p>使用非均匀网格</p>
+<p>我们可以采用不等间隔的网格划分，在数据分布密集的地方划分细、数据稀疏的地方划分粗，使得每个网格中的数据量尽量均匀。</p>
+<div class="admonition note">
+<p class="admonition-title">线性刻度</p>
+<p>线性刻度用来保存各个维度网格划分的有序表。</p>
+<p>例如，将一个大小为 100 <span class="arithmatex">\(\times\)</span> 100 的二维空间划分为不均匀的 3 <span class="arithmatex">\(\times\)</span> 3 网格，线性刻度是 <span class="arithmatex">\(X: 0, 20, 50, 100\)</span> 和 <span class="arithmatex">\(Y: 0, 40, 70, 100\)</span> 。 </p>
+</div>
+</li>
+<li>
+<p>多个网格共享一个磁盘扇区</p>
+<p>允许多个网格映射到同一个磁盘扇区，这样提高了磁盘的空间利用率。</p>
+</li>
+</ol>
+<h4 id="_33">网格文件的完整结构<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h4>
+<p>网格文件由线性刻度表、网格目录（将网格单元映射到磁盘扇区地址）、数据扇区组成。</p>
+<div class="admonition example">
+<p class="admonition-title">一个查询过程</p>
+<p>假设有线性刻度表 <span class="arithmatex">\(x: 0, 25, 50, 75, 100; y: 0, 25, 50, 75, 100\)</span> ，查询 <span class="arithmatex">\(P(60, 40)\)</span> 。</p>
+<p>首先根据线性刻度表得出 <span class="arithmatex">\(P\)</span> 位于网格的第三列第二行，即 Cell(3, 2) 。然后根据网格目录，可以得到一个映射，例如 Cell(3, 2) <span class="arithmatex">\(\to\)</span> Sector I ，就得到磁盘存储位置。最后从相应位置读取记录。</p>
+</div>
+<p>一般来说，线性刻度表、网格目录保存在内存中，所以网格文件的磁盘开销相对低；但是，需要较大的内存和维护成本，因为网格目录的规模可能很大。</p>
+<h3 id="_34">四叉树索引<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
+<p>四叉树索引将整个二维空间分成四个相等的矩形，当每个象限内包含的要素不超过给定的桶量时停止，否则对超过的矩形再按照同样方法继续划分。最终形成一颗四叉树。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="quadtree" src="../quadtree.png" /></p>
+</div>
+<p>这样使得要素真正被网格分割，同时保证桶内要素不超过一个固定的量，能够提高检索效率。</p>
+<p>但是，对于海量数据，四叉树会很深，影响查询效率；并且可扩展性不如网格索引，扩大区域、增减数据都需要较大改动。</p>
+<h3 id="r">R 树<a class="headerlink" href="#r" title="Permanent link">&para;</a></h3>
+<p>不论是网格划分、四叉树式划分、<a href="../../MachineLearning/review/#34-kd">kd 树</a>式划分，得到的子空间区域内部都互不重叠，这对于点查询很方便，但是对于跨越多个子区域的对象，会重复出现在多个叶节点，导致需要更复杂的处理。</p>
+<p>R 树采用矩形包围盒来组织空间对象，它把一个完整对象放在一个叶子节点中，使用最小矩形包围盒来描述位置，允许包围盒相互重叠。好处是不必为了保证划分子区域不重叠而将跨区域的对象分割成多个部分。</p>
+<h4 id="_35">基本思想<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h4>
+<p>为了避免将一个几何对象分割成多个部分，R 树允许节点代表的空间包围矩形可以重叠，采用最小外接矩形 MBR 描述和组织空间对象。</p>
+<div class="admonition note">
+<p class="admonition-title">R+ 树</p>
+<p>R+ 树也采用层次化的 MBR 来组织和描述空间对象，但是不允许内部划分区域重叠，而允许一个对象存储在多个叶子节点中（这与网格划分、四叉树式划分、kd 树式划分的思想类似）。</p>
+</div>
+<p>如图有 A 到 J 共 10 个空间对象，我们要构建 R 树，先假设 R 树的每个内部节点最多指向 4 个子节点。</p>
+<p><img alt="r-tree-example" src="../r-tree.png" width="90%" /></p>
+<p>将空间位置相近的对象分成一组，每组建立一个父级 MBR ，我们可以采用：</p>
+<table>
+<thead>
+<tr>
+<th>包围盒</th>
+<th>包含对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>D, E</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>F, G</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>H, I, J</td>
+</tr>
+</tbody>
+</table>
+<p>每一个包围盒是一个子节点，再创建一个根节点作为它们的父节点，并且父节点保存一个矩形包围盒描述对应所有子节点的空间范围。这样，就构建了一颗 2 层的 R 树，如图。</p>
+<p><img alt="r-tree-example" src="../r-tree2.png" width="90%" /></p>
+<h4 id="_36">基本性质<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p>R 树是一种平衡树，即所有叶子节点都位于相同的深度。</p>
+</li>
+<li>
+<p>子节点管理的空间区域被父节点的最小外接矩形包含。</p>
+</li>
+<li>
+<p>不同节点包含的矩形可以重叠。</p>
+<blockquote>
+<p>⚠️这导致查询区域位于 MBR 重叠区域时，需要访问多个节点。</p>
+</blockquote>
+</li>
+</ul>
+<h4 id="_37">插入<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h4>
+<p>向 R 树插入新的空间对象时，要根据空间位置选择合适的叶子节点。</p>
+<ul>
+<li>
+<p>最简单的情况是新对象刚好位于某个叶子节点包含的 MBR 中，并且这个节点有空位。那么直接插入对象即可。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="insert" src="../r-insert1.png" width="40%" /></p>
+</div>
+</li>
+<li>
+<p>新对象不能被任何一个叶子节点包含的 MBR 覆盖。那么选择就近并且有空位的叶子节点，扩大它的 MBR 以包含新对象，然后插入。</p>
+<ul>
+<li>一般选择插入新对象后 MBR 面积增加最小的叶子节点。</li>
+</ul>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="insert" src="../R-insert2.png" width="40%" /></p>
+</div>
+</li>
+<li>
+<p>新对象按位置选择的叶子节点满了。那需要分裂节点，一般要求分裂得到的两个新 MBR 尽量紧凑、减少不必要的覆盖面积和重叠，分裂从叶子节点开始，可能向上传播。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p><img alt="insert" src="../r-insert3.png" width="80%" /></p>
+</div>
+<p>下面给出四种常见分裂算法，核心还是控制 MBR 面积：</p>
+<ul>
+<li>
+<p>Plane Sweep 平面扫描，按对象的某个空间坐标顺序进行扫描，沿这个扫描方向逐步分组。</p>
+</li>
+<li>
+<p>Linear Split 线性分裂，通常在当前节点先选择两个差异较大的条目作为两组的初始对象，再把其他条目分到两组，是成本较低的启发式方法。</p>
+</li>
+<li>
+<p>Quadratic Split 二次分裂，从当前节点选择分到一组会造成很大面积浪费的条目，将它们分为两组的初始对象，然后继续分配其他条目，尽量减少新增 MBR 面积。 </p>
+</li>
+<li>
+<p>Exponential Split 指数分裂，考虑尽量多的分组方案，找到更优划分，但是开销很大。</p>
+</li>
+</ul>
+<blockquote>
+<p>⚠️分裂时还有一个约束，就是尽量使节点利用率低，比如对于扇出度为 4 的 R 树，有一个叶子节点度为 5 ，就应该分裂成 2 + 3 的两个节点而不是 1 + 4 。</p>
+</blockquote>
+</li>
+</ul>
+<h4 id="_38">删除<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h4>
+<p>删除 R 树中的某个空间对象时，一般有两种情况：</p>
+<ul>
+<li>
+<p>没有发生下溢，则删除指定对象，有必要的话重新计算 MBR 及祖先节点包含的 MBR 。</p>
+</li>
+<li>
+<p>发生下溢，删除对应节点，把其中的条目重新插入 R 树。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">什么是下溢</p>
+<p>Underflow 下溢，指某个非根节点保存的条目少于规定的最小容量。</p>
+</div>
+<h4 id="_39">点查询<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h4>
+<div class="admonition hint">
+<p class="admonition-title">Filter-Refine 思想</p>
+<p>在进行空间关系查询的时候，我们经常采用 Filter-Refine 的想法。比如先比较包围盒，再进行真实的空间关系判断。</p>
+</div>
+<p>R 树允许兄弟节点的 MBR 有重叠，因此：</p>
+<ol>
+<li>
+<p>从根节点开始，根据查询对象的位置，找到所有可能相关的子节点。</p>
+</li>
+<li>
+<p>对选中的子节点递归式地进行搜索。</p>
+</li>
+</ol>
+<p>而 R+ 树的内部空间分区不能重叠，因此进行点查询时每一层通常只需要沿一个子节点搜索。</p>
+<h4 id="_40">范围查询<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h4>
+<p>首先，我们观察 R 树能得到一些结论：</p>
+<ol>
+<li>
+<p>父节点对应的 MBR 完全包含它拥有的所有子节点的 MBR 。这表明如果某个范围与某个节点不相交，那么可以直接跳过以这个节点为根节点的子树，这称为剪枝 Pruning 。</p>
+</li>
+<li>
+<p>一个子节点包含的 MBR 在空间上可能被多个父级 MBR 覆盖（当然在树结构中只能属于一个父节点）。</p>
+</li>
+<li>
+<p>当查询区域与两个兄弟节点的 MBR 都相交时，必须考虑两条分支。</p>
+</li>
+<li>
+<p>R 树的基本思想可以推广到任意维度。也就是最小包围盒可以是长方体甚至超矩形。</p>
+</li>
+</ol>
+<p>在进行范围查询的时候，从根节点开始遍历每个条目，如果条目对应的 MBR 与查询范围相交（否则剪枝），就根据当前节点类型继续执行：</p>
+<ul>
+<li>
+<p>对于内部节点，递归搜索它指向的子树。</p>
+</li>
+<li>
+<p>对于叶子节点，逐个检查拥有条目的 MBR 是否与查询区域相交，相交的对象保留为候选结果。</p>
+</li>
+</ul>
+<p>最后将候选结果与查询区域进行精确几何关系判断。</p>
+<h4 id="_41">最近邻查询<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h4>
+<div class="admonition hint">
+<p class="admonition-title">Worst Distance</p>
+<p>假设有一个查询点和一个只知道 MBR 的空间对象，那么我们只能知道查询点到 MBR 的距离。</p>
+<p>我们要研究的 Worst Distance ，就是利用 MBR 得到查询点到真实对象的最近距离的一个尽可能紧的上界（不一定是严格上界）。实际上就是查询点到 MBR 四个顶点的距离中第二个小的距离，如图。</p>
+<p><img alt="worst_distance" src="../worst-d.png" width="80%" /></p>
+<p>这个距离估计方式，能帮助 R 树查询。</p>
+</div>
+<p>使用 R 树进行最近邻查询的时候，因为节点中只保存了 MBR ，所以无法精确计算距离。接下来介绍三种思路。</p>
+<ol>
+<li>
+<p>深度优先：先找到一个对象作为最近邻候选，再检查是否有更邻近的对象。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p>如图，查询点 q 。</p>
+<p><img alt="例子" src="../r-nn1.png" width="40%" /></p>
+<p>首先根据深度搜索，从根节点开始向下找到一个对象，如 A ，计算它到 q 的距离，记为 r ；然后以 q 为圆心、r 为半径建立圆形查询区域；然后按照范围查询的思路继续查询，找到最近邻。</p>
+</div>
+</li>
+<li>
+<p>剪枝：使用边界距离排除不可能包含最近邻的子树。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p>如图，查询点 q ，其中 P2 和 P4 分别是一颗子树。</p>
+<p><img alt="example" src="../r-nn2.png" width="40%" /></p>
+<p>图中标出的距离 worst of P2 即 q 到 P2 中条目的距离的最远情况，而 best of P4 即 q 到 P4 中条目的距离的最近情况，可以看出前者明显小于后者，那么 P4 就没有搜索的必要，可以直接剪枝。</p>
+<p>当然，这里就可以用 P2 的 worst distance 来比较，通过收紧上界更加方便剪枝，成立的原因是如果到 P2 的最近距离的最坏情况也比到 P4 的最近距离的最好情况要好，那么显然 P2 必定更优于 P4 。</p>
+</div>
+</li>
+<li>
+<p>增量最近邻：维护一个全局队列，按到 MBR 的最小距离递增排列，不断展开计算，直到能确定最近邻。</p>
+<div class="admonition example icon-only">
+<p class="admonition-title">Example</p>
+<p>假设一棵 R 树有 P1 、P2 两个节点，P1 包含对象 A 、B ，P2 包含对象 C 、D ，查询点 q ，相关距离度量如表。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>距离</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>2</td>
+<td>MBR 到 q 的最小距离</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>4</td>
+<td>MBR 到 q 的最小距离</td>
+</tr>
+<tr>
+<td>A</td>
+<td>6</td>
+<td>到 q 的距离</td>
+</tr>
+<tr>
+<td>B</td>
+<td>9</td>
+<td>到 q 的距离</td>
+</tr>
+<tr>
+<td>C</td>
+<td>5</td>
+<td>到 q 的距离</td>
+</tr>
+<tr>
+<td>D</td>
+<td>8</td>
+<td>到 q 的距离</td>
+</tr>
+</tbody>
+</table>
+<p>记队列为 l 。</p>
+<ol>
+<li>最初没有节点展开，2 个节点入队，就按照 MBR 到 q 的最小距离排序，l=[2, 4] ；</li>
+<li>选择队首这项进行展开，也就是 P1 ，得到 A 、B 两项，入队，仍按距离升序，l=[4, 6, 9] ；</li>
+<li>发现队首仍然可以展开，那么继续展开，得到 C 、D 两项，入队 l=[5, 6, 8, 9] ；</li>
+<li>发现队首无法展开了，故最近邻是队首项 C 。</li>
+</ol>
+<p>这样，即便有很多没有展开的节点，它们的距离也都大于队首的对象的距离，肯定不包含最近邻了，能够保证全局最优。</p>
+</div>
+</li>
+</ol>
+<h4 id="_42">空间连接<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h4>
+<p>要对两组空间对象进行连接的时候，可以分别组织成一棵 R 树，借助 MBR 加快查询效率。</p>
+<p>例如，检查某两组空间对象是否相交，那么用 MBR 可以快速剪枝绝对不可能相交的子树，不必每两个对象都进行比较。</p>
+<p>当然，最坏情况下和两两比较连接的时间复杂度是一样的。</p>
+<h3 id="_43">四叉树索引<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
+<p>对几何对象的包围盒构建索引，递归构造四叉树，使得叶节点包含的几何对象数目小于设定值。</p>
+<p><img alt="quadtree-index" src="../quadtree-index.png" width="60%" /></p>
+<h2 id="postgis">PostGIS 中的索引<a class="headerlink" href="#postgis" title="Permanent link">&para;</a></h2>
+<h3 id="_44">支持的索引<a class="headerlink" href="#_44" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>B-tree ：利用 Z 曲线或 hilbert 曲线将二维数据映射到一维编号，然后用 B 树组织。</p>
+</li>
+<li>
+<p>GiST（generalized search tree）：在 GiST 框架上实现具有 R 树特点的空间索引。</p>
+</li>
+<li>
+<p>BRIN（block range index）：对于一组连续的数据页，用一个汇总 MBR 描述其中空间数据的整体范围。</p>
+</li>
+<li>
+<p>SP-GiST（space-partitioned generalized search tree）：一种通用的空间划分索引框架，通过递归划分搜索空间来组织数据。</p>
+</li>
+</ul>
+<h3 id="_45">创建索引<a class="headerlink" href="#_45" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>创建二维空间索引</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">indexname</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">tablename</span>
+<span class="k">USING</span><span class="w"> </span><span class="n">GIST</span><span class="w"> </span><span class="p">(</span><span class="n">geometryfield</span><span class="p">);</span><span class="w">     </span>
+<span class="c1">-- 通过 USING GIST 指定索引方法</span>
+</code></pre></div>
+</li>
+<li>
+<p>创建多维空间索引</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_geom_nd</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">spatial_objects</span>
+<span class="k">USING</span><span class="w"> </span><span class="n">GIST</span><span class="w"> </span><span class="p">(</span><span class="n">geom</span><span class="w"> </span><span class="n">gist_geometry_ops_nd</span><span class="p">);</span><span class="w">     </span>
+<span class="c1">-- gist_geometry_ops_nd 是一种运算符类，告诉数据库怎么组织数据和支持哪些操作</span>
+</code></pre></div>
+</li>
+</ul>
+<div class="admonition hint icon-only">
+<p class="admonition-title">Hint</p>
+<p>空间索引建立后，PostgreSQL 的查询规划器会自动决定是否利用索引来加速查询，实际可能使用空间索引，也可能不使用（扫描全表）。</p>
+</div>
+<h3 id="_46">哪些空间函数能利用空间索引加速<a class="headerlink" href="#_46" title="Permanent link">&para;</a></h3>
+<p>空间索引并不能加速所有空间查询。</p>
+<p><code>Equals</code> 、<code>Disjoint</code> 、<code>Intersects</code> 、<code>Touches</code> 、<code>Crosses</code> 、<code>Within</code> 、<code>Contains</code> 、<code>Overlaps</code> 是进行两个几何关系判断，返回 <code>True</code>/<code>False</code> ，可以通过索引快速判断 <code>False</code> 。 </p>
+<div class="admonition example">
+<p class="admonition-title">通过创建空间索引来加快空间查询</p>
+<p>对下面这段查询，可以对 ne_10m_populated_places 表的 icity 属性建立索引。</p>
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">C</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ne_10m_admin_0_countries</span><span class="w"> </span><span class="k">C</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ne_10m_populated_places</span><span class="w"> </span><span class="n">P</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ST_Within</span><span class="p">(</span><span class="n">P</span><span class="p">.</span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="k">C</span><span class="p">.</span><span class="n">geom</span><span class="p">)</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">C</span><span class="p">.</span><span class="n">name</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">C</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+</code></pre></div>
+<p>建立索引前后效率变化很明显，如图。</p>
+<p><img alt="postgis-index" src="../postgis-index.png" /></p>
+</div>
+<hr />
+<div class="admonition info">
+<p class="admonition-title">词汇</p>
+<ul>
+<li>
+<p>Main Memory 内存</p>
+</li>
+<li>
+<p>Secondary Storage 二级存储</p>
+</li>
+<li>
+<p>Tertiary Storage 三级存储</p>
+</li>
+<li>
+<p>Archival 归档</p>
+</li>
+<li>
+<p>Disk 磁盘</p>
+</li>
+<li>
+<p>Volatile 易丢失的</p>
+</li>
+<li>
+<p>Platter 盘片</p>
+</li>
+<li>
+<p>Spindle 主轴</p>
+</li>
+<li>
+<p>Track 磁道</p>
+</li>
+<li>
+<p>Sector 扇区</p>
+</li>
+<li>
+<p>Disk Head 磁头</p>
+</li>
+<li>
+<p>Relational Schema 关系模式</p>
+</li>
+<li>
+<p>Field 字段</p>
+</li>
+<li>
+<p>Buffer 缓冲区</p>
+</li>
+<li>
+<p>Space Filling Curves 空间填充曲线</p>
+</li>
+<li>
+<p>Regions 区域对象</p>
+</li>
+<li>
+<p>Grid 网格</p>
+</li>
+<li>
+<p>Linear Scale 线性刻度</p>
+</li>
+<li>
+<p>Grid Directory 网格目录</p>
+</li>
+<li>
+<p>Minimum Bounding Rectangle 最小外接矩形</p>
+</li>
+<li>
+<p>Pruning 剪枝</p>
+</li>
+<li>
+<p>Generalized Search Tree 广义搜索树</p>
+</li>
+<li>
+<p>Block Range Index 块范围索引</p>
+</li>
+<li>
+<p>Space-partitioned Generalized Search Tree 空间划分型广义搜索树</p>
+</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../lecture6/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 关系数据库设计理论">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                关系数据库设计理论
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "navigation.sections", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="../../../javascripts/cover-typewriter.js?v=cf4d6dc41a38"></script>
+      
+        <script src="../../../javascripts/mathjax.js?v=36c1c780e889"></script>
+      
+        <script src="../../../assets/vendor/mathjax/3.2.2/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
